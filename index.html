@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlickN - Official One Pager</title>
+    <style>
+        /* Import a couple of sleek fonts */
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Montserrat:wght@800&display=swap');
+        
+        /* Define color variables for easy theming */
+        :root {
+            --primary-color: #f73111; /* A vibrant, punk-inspired red */
+            --secondary-color: #333;
+            --background-color: #121212; /* Dark background */
+            --text-color: #f0f0f0; /* Light text */
+            --border-radius: 10px;
+            --card-bg: #1e1e1e;
+        }
+
+        /* Basic styling for the entire page */
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            cursor: none; /* Hide the default cursor to use a custom one */
+        }
+
+        /* Custom cursor and glowing effect */
+        .cursor {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background-color: var(--primary-color);
+            position: fixed;
+            pointer-events: none; /* Allows clicks to pass through */
+            mix-blend-mode: difference; /* Creates a cool color effect */
+            transition: transform 0.2s ease-out;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+        }
+        
+        .mouse-glow {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(247, 49, 17, 0.2) 0%, rgba(247, 49, 17, 0) 70%);
+            pointer-events: none;
+            mix-blend-mode: screen;
+            transform: translate(-50%, -50%);
+            transition: transform 0.1s linear;
+            z-index: -1;
+        }
+
+        /* Header (Hero) Section */
+        header {
+            text-align: center;
+            padding: 100px 20px;
+            /* Use a dark, moody image with an overlay for better text visibility */
+            background: linear-gradient(rgba(18, 18, 18, 0.8), rgba(18, 18, 18, 0.8)), url('https://images.unsplash.com/photo-1549429402-999335f634b0?q=80&fm=jpg') center/cover no-repeat fixed;
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+
+        .header-content {
+            z-index: 1;
+        }
+        
+        .header-content h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(4rem, 10vw, 8rem); /* Responsive font size */
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            margin: 0;
+            color: var(--primary-color);
+            text-shadow: 2px 2px 5px var(--secondary-color);
+        }
+
+        .header-content p {
+            font-size: clamp(1rem, 2.5vw, 1.5rem); /* Responsive font size */
+            margin: 10px 0 0;
+            font-style: italic;
+        }
+
+        /* Main content container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 50px 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .section {
+            margin-bottom: 80px;
+        }
+
+        h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(2rem, 5vw, 3rem);
+            text-align: center;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background-color: var(--primary-color);
+            margin: 10px auto 0;
+        }
+
+        .bio-text {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        /* Music section grid */
+        .music-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .music-item {
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            text-align: center;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .music-item:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+        }
+
+        .music-item img {
+            width: 100%;
+            border-radius: var(--border-radius);
+            margin-bottom: 15px;
+        }
+
+        .music-item h3 {
+            margin: 0 0 10px;
+            font-size: 1.5rem;
+            color: var(--primary-color);
+        }
+
+        .music-item a {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: var(--card-bg);
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+        }
+
+        .music-item a:hover {
+            background-color: #ff523d;
+        }
+
+        /* Social links section */
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .social-links a {
+            color: var(--text-color);
+            font-size: 2.5rem;
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: var(--primary-color);
+            transform: scale(1.2);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Custom cursor and mouse glow effect -->
+    <div class="cursor"></div>
+    <div class="mouse-glow"></div>
+
+    <header>
+        <div class="header-content">
+            <h1>FlickN</h1>
+            <p>Mixing 90s and 2000s punk with a modern sound, delivering hard-hitting, raw rock.</p>
+        </div>
+    </header>
+
+    <div class="container">
+        
+        <section class="section">
+            <h2>About Us</h2>
+            <p class="bio-text">FlickN is a three-piece punk rock band, bringing true punk spirit to a new generation with pure energy and no holding back. With Zaylyn Young on guitar, Kevin Couch on bass, and Michael Staus on drums, the band delivers a sound that is both nostalgic and fresh. Our music is about channeling direct energy—loud, fast, and honest. We write from our own lives, pulling no punches and never watering it down. If it feels real, it goes in the song; that's what drives us.</p>
+        </section>
+
+        <section class="section">
+            <h2>Our Music</h2>
+            <div class="music-grid">
+                <!-- Using the HyperFollow link for all songs, as it's the central hub -->
+                <div class="music-item">
+                    <h3>Not Today</h3>
+                    <a href="https://hyperfollow.com/FlickN" target="_blank">Listen Now</a>
+                </div>
+                <div class="music-item">
+                    <h3>Let it out</h3>
+                    <a href="https://hyperfollow.com/FlickN" target="_blank">Listen Now</a>
+                </div>
+                <div class="music-item">
+                    <h3>Salute (Punk Rock Summer)</h3>
+                    <a href="https://hyperfollow.com/FlickN" target="_blank">Listen Now</a>
+                </div>
+                <div class="music-item">
+                    <h3>Dreamin</h3>
+                    <a href="https://hyperfollow.com/FlickN" target="_blank">Listen Now</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Connect With Us</h2>
+            <div class="social-links">
+                <!-- Using inline SVGs from Simple Icons for social media links -->
+                <a href="https://www.youtube.com/channel/UCGq-CL6QGFkUBlYKoc571PA" target="_blank" aria-label="YouTube">
+                    <img src="https://simpleicons.org/icons/youtube.svg" alt="YouTube" style="filter: invert(100%); width: 40px;">
+                </a>
+                <a href="https://open.spotify.com/artist/5gR3yFfQ01W9c8C3e6J5l1" target="_blank" aria-label="Spotify">
+                    <img src="https://simpleicons.org/icons/spotify.svg" alt="Spotify" style="filter: invert(100%); width: 40px;">
+                </a>
+                <a href="https://music.apple.com/us/artist/flickn/1801396073" target="_blank" aria-label="Apple Music">
+                    <img src="https://simpleicons.org/icons/applemusic.svg" alt="Apple Music" style="filter: invert(100%); width: 40px;">
+                </a>
+                <a href="https://www.tiktok.com/@blindybikes/video/7512124320458558751" target="_blank" aria-label="TikTok">
+                    <img src="https://simpleicons.org/icons/tiktok.svg" alt="TikTok" style="filter: invert(100%); width: 40px;">
+                </a>
+                <a href="https://hyperfollow.com/FlickN" target="_blank" aria-label="HyperFollow">
+                    <img src="https://simpleicons.org/icons/distrokid.svg" alt="DistroKid HyperFollow" style="filter: invert(100%); width: 40px;">
+                </a>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- JavaScript for mouse interactivity -->
+    <script>
+        const cursor = document.querySelector('.cursor');
+        const mouseGlow = document.querySelector('.mouse-glow');
+        const links = document.querySelectorAll('a, button');
+
+        // Update the cursor position on mouse movement
+        document.addEventListener('mousemove', e => {
+            cursor.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
+            mouseGlow.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
+        });
+
+        // Add a hover effect to the custom cursor for links
+        links.forEach(link => {
+            link.addEventListener('mouseenter', () => {
+                cursor.style.transform = 'translate(-50%, -50%) scale(2.5)';
+                cursor.style.backgroundColor = '#f0f0f0';
+            });
+            link.addEventListener('mouseleave', () => {
+                cursor.style.transform = 'translate(-50%, -50%) scale(1)';
+                cursor.style.backgroundColor = 'var(--primary-color)';
+            });
+        });
+    </script>
+
+</body>
+</html>
